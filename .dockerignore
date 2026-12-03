@@ -1,0 +1,12 @@
+target
+.git
+.gitignore
+data
+.data
+inspiration
+*.db
+*.db-wal
+*.db-shm
+keyring.json
+docs
+tests

@@ -1,0 +1,53 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/magpie-core",
+  "crates/magpie-db",
+  "crates/magpie-auth",
+  "crates/magpie-search",
+  "crates/magpie-catalog",
+  "crates/magpie-web",
+  "crates/magpie-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0"
+rust-version = "1.90"
+
+[workspace.dependencies]
+axum = { version = "0.8", features = ["multipart"] }
+axum-login = "0.19"
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace", "compression-gzip", "limit", "request-id", "catch-panic", "fs"] }
+tower-sessions = "0.15"
+tower-sessions-sqlx-store = { version = "0.16", features = ["sqlite"] }
+sqlx = { version = "0.9", features = ["runtime-tokio", "sqlite", "migrate", "uuid", "time"] }
+leptos = { version = "0.8", features = ["ssr"] }
+argon2 = "0.6"
+password-hash = "0.6"
+chacha20poly1305 = "0.10"
+hkdf = "0.12"
+sha2 = "0.10"
+zeroize = { version = "1", features = ["derive"] }
+subtle = "2"
+base64 = "0.22"
+rand = "0.9"
+uuid = { version = "1", features = ["v7", "serde"] }
+time = { version = "0.3", features = ["serde", "formatting", "macros"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+chrono-tz = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tokio = { version = "1", features = ["full"] }
+http = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "multipart", "json", "socks"] }
+futures = "0.3"
+md-5 = "0.10"
+phonenumber = "0.3"
+url = "2"

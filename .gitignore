@@ -24,3 +24,11 @@ rustc-ice-*.txt
 #.idea/
 
 inspiration/
+
+# Magpie local data
+.data/
+data/
+*.db
+*.db-wal
+*.db-shm
+keyring.json

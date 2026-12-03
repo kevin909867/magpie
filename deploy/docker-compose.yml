@@ -1,0 +1,32 @@
+services:
+  magpie:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: magpie:local
+    container_name: magpie
+    ports:
+      - "80:80"
+    volumes:
+      - magpie-data:/data
+    environment:
+      MAGPIE_BIND: 0.0.0.0:80
+      MAGPIE_DATA: /data
+      MAGPIE_TRUST_PROXY: ${MAGPIE_TRUST_PROXY:-none}
+      MAGPIE_PUBLIC_URL: ${MAGPIE_PUBLIC_URL:-}
+      MAGPIE_COOKIE_SECURE: ${MAGPIE_COOKIE_SECURE:-}
+      TZ: ${TZ:-}
+    # Non-root binding to port 80 inside the container namespace.
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: "0"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
+
+volumes:
+  magpie-data:

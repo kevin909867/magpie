@@ -1,0 +1,22 @@
+[package]
+name = "magpie-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "magpie"
+path = "src/main.rs"
+
+[dependencies]
+magpie-core = { path = "../magpie-core" }
+magpie-db = { path = "../magpie-db" }
+magpie-auth = { path = "../magpie-auth" }
+magpie-web = { path = "../magpie-web" }
+tokio.workspace = true
+axum.workspace = true
+sqlx.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+clap = { version = "4", features = ["derive"] }
